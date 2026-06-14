@@ -1,0 +1,131 @@
+/* ===================================================================
+   COMPASS — Design Tokens
+   Dirección: fintech limpio · violeta + coral · tipografía con peso
+   Modo claro por defecto; modo oscuro vía [data-theme="dark"]
+   =================================================================== */
+
+:root {
+  /* ---- COLOR · marca ---- */
+  --c-violet:        #5B21E8;   /* principal · estructura, confianza */
+  --c-violet-strong: #4A18C4;   /* hover/pressed del principal */
+  --c-violet-soft:   #EFE9FE;   /* fondo de chips/estados violeta */
+  --c-coral:         #FF5C39;   /* contrapunto · energía, lo urgente */
+  --c-coral-strong:  #E8431F;   /* hover/pressed del coral */
+  --c-coral-soft:    #FFEDE7;   /* fondo de chips/estados coral */
+
+  /* ---- COLOR · neutros ---- */
+  --c-ink:           #0E0E10;   /* texto principal */
+  --c-ink-2:         #6B6B70;   /* texto secundario */
+  --c-ink-3:         #9A9AA0;   /* texto terciario / hints */
+  --c-bg:            #FFFFFF;   /* fondo de página */
+  --c-surface:       #FAFAFA;   /* superficie elevada / tarjetas suaves */
+  --c-border:        #ECECEC;   /* bordes y divisores */
+
+  /* ---- COLOR · semántico ---- */
+  --c-success:       #10B981;
+  --c-success-soft:  #E7F8F1;
+  --c-warning:       #F59E0B;
+  --c-warning-soft:  #FEF3E2;
+  --c-danger:        #EF4444;
+  --c-danger-soft:   #FDEBEB;
+
+  /* ---- TIPOGRAFÍA ---- */
+  /* Display: General Sans / Switzer (carácter, peso alto). Body: Inter. Mono: datos */
+  --font-display: "General Sans", "Switzer", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  /* escala (ratio ~1.25, base 16) */
+  --t-display:   38px;  /* titular de pantalla (nombre de etapa) */
+  --t-h1:        30px;
+  --t-h2:        24px;
+  --t-h3:        20px;
+  --t-body:      16px;
+  --t-sm:        14px;
+  --t-xs:        13px;
+  --t-eyebrow:   13px;  /* etiquetas tipo "ETAPA 14" */
+
+  /* pesos: el carácter vive en el peso alto del display */
+  --w-regular:   400;
+  --w-medium:    500;
+  --w-semibold:  600;
+  --w-bold:      760;   /* reservado al display grande */
+
+  /* tracking */
+  --tracking-display: -1.8px;  /* titular grande, apretado */
+  --tracking-h:       -0.5px;
+  --tracking-body:    -0.2px;
+  --tracking-eyebrow:  0.3px;  /* eyebrow respira un poco */
+
+  --leading-tight: 0.95;
+  --leading-snug:  1.4;
+  --leading-body:  1.6;
+
+  /* ---- ESPACIADO (escala de 4) ---- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* ---- RADIOS (redondeados, amables) ---- */
+  --r-sm:   8px;   /* chips, elementos pequeños */
+  --r-md:   10px;  /* inputs */
+  --r-lg:   13px;  /* botones */
+  --r-xl:   20px;  /* tarjetas */
+  --r-full: 999px; /* circulares (avatar, icono) */
+
+  /* ---- SOMBRAS (limpias, una sola capa) ---- */
+  --shadow-sm:  0 1px 2px rgba(14,14,16,0.06);
+  --shadow-md:  0 4px 24px rgba(14,14,16,0.06);  /* elevación de tarjeta */
+  --shadow-lg:  0 12px 40px rgba(14,14,16,0.10); /* modales / popovers */
+  --focus-ring: 0 0 0 3px rgba(91,33,232,0.35);  /* anillo de foco accesible */
+
+  /* ---- ANIMACIÓN (discreta, física) ---- */
+  --ease:        cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast:    120ms;   /* press, hover */
+  --dur-base:    180ms;   /* transiciones normales */
+  --dur-slow:    320ms;   /* entradas de pantalla */
+  --press-scale: 0.97;    /* hundido del botón al pulsar */
+}
+
+/* ===================================================================
+   MODO OSCURO — recalibrado, no es el claro invertido.
+   Violeta y coral suben en luminosidad para no apagarse sobre negro.
+   =================================================================== */
+[data-theme="dark"] {
+  --c-violet:        #7C3AED;
+  --c-violet-strong: #8B5CF6;
+  --c-violet-soft:   #1C1630;
+  --c-coral:         #FF7A5C;
+  --c-coral-strong:  #FF9173;
+  --c-coral-soft:    #2A1813;
+
+  --c-ink:           #F4F4F5;
+  --c-ink-2:         #8A8A92;
+  --c-ink-3:         #5C5C63;
+  --c-bg:            #0E0E10;
+  --c-surface:       #161619;
+  --c-border:        #232326;
+
+  --c-success:       #34D399;
+  --c-success-soft:  #0F2A20;
+  --c-warning:       #FBBF24;
+  --c-warning-soft:  #2A1F0A;
+  --c-danger:        #F87171;
+  --c-danger-soft:   #2A1313;
+
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.6);
+  --focus-ring: 0 0 0 3px rgba(124,58,237,0.45);
+}
+
+/* respeta la preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --press-scale: 1; }
+}

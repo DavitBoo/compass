@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass · Sistema de diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    background: var(--c-bg);
+    color: var(--c-ink);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
+    transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+    padding: var(--sp-8) var(--sp-6) var(--sp-12);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  /* topbar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-10); }
+  .brand { display: flex; align-items: center; gap: var(--sp-3); }
+  .brand .dot { width: 32px; height: 32px; border-radius: var(--r-full); background: var(--c-violet); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: var(--w-bold); }
+  .brand span { font-weight: var(--w-semibold); font-size: var(--t-h3); letter-spacing: var(--tracking-h); }
+  .toggle { font-family: var(--font-body); font-size: var(--t-sm); font-weight: var(--w-medium); color: var(--c-ink); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); padding: var(--sp-2) var(--sp-4); cursor: pointer; transition: transform var(--dur-fast) var(--ease); }
+  .toggle:active { transform: scale(var(--press-scale)); }
+
+  /* section scaffolding */
+  section { margin-bottom: var(--sp-12); }
+  .eyebrow { font-size: var(--t-eyebrow); font-weight: var(--w-semibold); letter-spacing: var(--tracking-eyebrow); color: var(--c-coral); text-transform: uppercase; margin-bottom: var(--sp-2); }
+  .sec-title { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--t-h1); letter-spacing: var(--tracking-h); margin-bottom: var(--sp-6); line-height: 1; }
+  .sec-note { color: var(--c-ink-2); font-size: var(--t-sm); margin: calc(var(--sp-4) * -1 + 2px) 0 var(--sp-6); max-width: 60ch; }
+
+  /* swatches */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+  .swatch { border: 1px solid var(--c-border); border-radius: var(--r-xl); overflow: hidden; }
+  .swatch .chip { height: 72px; }
+  .swatch .meta { padding: var(--sp-3) var(--sp-4); }
+  .swatch .name { font-size: var(--t-sm); font-weight: var(--w-medium); }
+  .swatch .hex { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--c-ink-2); }
+
+  /* type scale */
+  .type-row { display: flex; align-items: baseline; gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--c-border); }
+  .type-row .label { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--c-ink-2); width: 130px; flex-shrink: 0; }
+  .d-display { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--t-display); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); }
+  .d-h1 { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--t-h1); letter-spacing: var(--tracking-h); }
+  .d-h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--t-h2); letter-spacing: var(--tracking-h); }
+  .d-body { font-size: var(--t-body); }
+  .d-sm { font-size: var(--t-sm); color: var(--c-ink-2); }
+
+  /* tokens grid */
+  .tok-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-4); }
+  .tok-card { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-xl); padding: var(--sp-5); }
+  .tok-card h4 { font-size: var(--t-xs); font-weight: var(--w-semibold); color: var(--c-ink-2); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: var(--sp-4); }
+  .radii { display: flex; gap: var(--sp-3); align-items: flex-end; flex-wrap: wrap; }
+  .radii i { width: 40px; height: 40px; background: var(--c-violet); display: block; }
+  .bar-row { display: flex; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-2); }
+  .bar-row b { background: var(--c-coral); height: 16px; border-radius: 3px; display: block; }
+  .bar-row span { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--c-ink-2); }
+  .shadow-demo { display: flex; gap: var(--sp-5); flex-wrap: wrap; }
+  .shadow-demo i { width: 56px; height: 56px; border-radius: var(--r-lg); background: var(--c-bg); border: 1px solid var(--c-border); display: block; }
+
+  /* component showcase */
+  .stage { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-xl); padding: var(--sp-8); display: flex; gap: var(--sp-6); flex-wrap: wrap; }
+  .device { width: 300px; background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r-xl); box-shadow: var(--shadow-md); padding: var(--sp-6) var(--sp-5); }
+  .device .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-8); }
+  .device .head .b { font-size: var(--t-xs); font-weight: var(--w-semibold); color: var(--c-violet); }
+  .device .head .ic { width: 28px; height: 28px; border-radius: var(--r-full); background: var(--c-violet); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .device .stage-eyebrow { font-size: var(--t-eyebrow); font-weight: var(--w-semibold); color: var(--c-coral); letter-spacing: var(--tracking-eyebrow); margin-bottom: var(--sp-1); }
+  .device .stage-name { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--t-display); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); margin-bottom: var(--sp-1); }
+  .device .stage-sub { font-size: var(--t-sm); color: var(--c-ink-2); margin-bottom: var(--sp-6); }
+  .btn-primary { width: 100%; background: var(--c-violet); color: #fff; border: none; border-radius: var(--r-lg); padding: var(--sp-4); font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--w-semibold); letter-spacing: var(--tracking-body); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: var(--sp-2); transition: background var(--dur-base) var(--ease), transform var(--dur-fast) var(--ease); }
+  .btn-primary:hover { background: var(--c-violet-strong); }
+  .btn-primary:active { transform: scale(var(--press-scale)); }
+  .btn-primary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .chips { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .chip-pill { flex: 1; text-align: center; font-size: var(--t-xs); font-weight: var(--w-semibold); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); }
+  .chip-coral { color: var(--c-coral-strong); background: var(--c-coral-soft); }
+  .chip-violet { color: var(--c-violet); background: var(--c-violet-soft); }
+
+  .controls-col { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: var(--sp-4); }
+  .btn-ghost { background: transparent; color: var(--c-violet); border: 1px solid var(--c-border); border-radius: var(--r-lg); padding: var(--sp-3) var(--sp-5); font-family: var(--font-body); font-size: var(--t-sm); font-weight: var(--w-medium); cursor: pointer; transition: background var(--dur-base) var(--ease), transform var(--dur-fast) var(--ease); }
+  .btn-ghost:hover { background: var(--c-surface); }
+  .btn-ghost:active { transform: scale(var(--press-scale)); }
+  input.field { width: 100%; font-family: var(--font-body); font-size: var(--t-body); color: var(--c-ink); background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); transition: box-shadow var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease); }
+  input.field:focus { outline: none; border-color: var(--c-violet); box-shadow: var(--focus-ring); }
+  .semantic { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+  .sem { font-size: var(--t-xs); font-weight: var(--w-semibold); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); }
+  .sem-s { color: var(--c-success); background: var(--c-success-soft); }
+  .sem-w { color: var(--c-warning); background: var(--c-warning-soft); }
+  .sem-d { color: var(--c-danger); background: var(--c-danger-soft); }
+
+  footer { color: var(--c-ink-3); font-size: var(--t-xs); text-align: center; margin-top: var(--sp-10); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand"><span class="dot">C</span><span>Compass</span></div>
+    <button class="toggle" id="themeToggle">Cambiar a oscuro</button>
+  </div>
+
+  <section>
+    <p class="eyebrow">Dirección</p>
+    <h1 class="sec-title">Sistema de diseño</h1>
+    <p class="sec-note">Fintech limpio, no cuaderno. El carácter vive en una tipografía grande y con peso y en una pareja de color que dialoga: violeta que estructura, coral que activa. Superficies limpias, esquinas amables, dos modos calibrados por separado.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">01 · Color de marca</p>
+    <h2 class="sec-title">La pareja</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--c-violet)"></div><div class="meta"><div class="name">Violeta · principal</div><div class="hex" data-hex>—</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--c-coral)"></div><div class="meta"><div class="name">Coral · contrapunto</div><div class="hex" data-hex>—</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--c-violet-soft)"></div><div class="meta"><div class="name">Violeta soft</div><div class="hex" data-hex>—</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--c-coral-soft)"></div><div class="meta"><div class="name">Coral soft</div><div class="hex" data-hex>—</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">02 · Neutros</p>
+    <h2 class="sec-title">Base</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--c-ink)"></div><div class="meta"><div class="name">Tinta</div><div class="hex" data-hex>—</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--c-ink-2)"></div><div class="meta"><div class="name">Tinta 2</div><div class="hex" data-hex>—</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--c-surface); border-bottom:1px solid var(--c-border)"></div><div class="meta"><div class="name">Superficie</div><div class="hex" data-hex>—</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--c-border)"></div><div class="meta"><div class="name">Borde</div><div class="hex" data-hex>—</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">03 · Tipografía</p>
+    <h2 class="sec-title">La voz</h2>
+    <p class="sec-note">Display General Sans para titulares: peso 760, tracking negativo, sin miedo al tamaño. Inter para el cuerpo y la interfaz. Mono para datos y metadatos.</p>
+    <div class="type-row"><span class="label">display · 38/760</span><span class="d-display">Bishkek</span></div>
+    <div class="type-row"><span class="label">h1 · 30/760</span><span class="d-h1">Cuatro caminos hoy</span></div>
+    <div class="type-row"><span class="label">h2 · 24/600</span><span class="d-h2">Etapa de viaje</span></div>
+    <div class="type-row"><span class="label">body · 16/400</span><span class="d-body">El sorteo decide la ruta del día.</span></div>
+    <div class="type-row"><span class="label">small · 14/400</span><span class="d-sm">3 platos seguros · 1 persona</span></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">04 · Tokens</p>
+    <h2 class="sec-title">Forma y profundidad</h2>
+    <div class="tok-grid">
+      <div class="tok-card">
+        <h4>Radios</h4>
+        <div class="radii">
+          <i style="border-radius:var(--r-sm)"></i>
+          <i style="border-radius:var(--r-md)"></i>
+          <i style="border-radius:var(--r-lg)"></i>
+          <i style="border-radius:var(--r-xl)"></i>
+        </div>
+      </div>
+      <div class="tok-card">
+        <h4>Espaciado</h4>
+        <div class="bar-row"><b style="width:8px"></b><span>8</span></div>
+        <div class="bar-row"><b style="width:16px"></b><span>16</span></div>
+        <div class="bar-row"><b style="width:24px"></b><span>24</span></div>
+        <div class="bar-row"><b style="width:32px"></b><span>32</span></div>
+      </div>
+      <div class="tok-card">
+        <h4>Sombras</h4>
+        <div class="shadow-demo">
+          <i style="box-shadow:var(--shadow-sm)"></i>
+          <i style="box-shadow:var(--shadow-md)"></i>
+          <i style="box-shadow:var(--shadow-lg)"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">05 · En contexto</p>
+    <h2 class="sec-title">Componentes</h2>
+    <div class="stage">
+      <div class="device">
+        <div class="head"><span class="b">Compass</span><span class="ic">⚡</span></div>
+        <p class="stage-eyebrow">ETAPA 14</p>
+        <p class="stage-name">Bishkek</p>
+        <p class="stage-sub">4 sitios · 3 platos seguros</p>
+        <button class="btn-primary">⚃ Sortear hoy</button>
+        <div class="chips">
+          <span class="chip-pill chip-coral">sin gluten ✓</span>
+          <span class="chip-pill chip-violet">foto pend.</span>
+        </div>
+      </div>
+      <div class="controls-col">
+        <input class="field" type="text" placeholder="Buscar en mis notas…" />
+        <button class="btn-ghost">Ver todo</button>
+        <button class="btn-primary" style="width:auto">⚃ Sortear</button>
+        <div class="semantic">
+          <span class="sem sem-s">guardado</span>
+          <span class="sem sem-w">pendiente</span>
+          <span class="sem sem-d">sin datos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>compass · tokens.css + design-system.html · v1</footer>
+
+</div>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  btn.addEventListener('click', () => {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    btn.textContent = dark ? 'Cambiar a oscuro' : 'Cambiar a claro';
+    refreshHex();
+  });
+  // muestra el hex real computado de cada swatch
+  function refreshHex() {
+    document.querySelectorAll('[data-hex]').forEach(el => {
+      const chip = el.closest('.swatch').querySelector('.chip');
+      const bg = getComputedStyle(chip).backgroundColor;
+      el.textContent = rgbToHex(bg);
+    });
+  }
+  function rgbToHex(rgb) {
+    const m = rgb.match(/\d+/g);
+    if (!m) return rgb;
+    return '#' + m.slice(0,3).map(x => (+x).toString(16).padStart(2,'0')).join('').toUpperCase();
+  }
+  refreshHex();
+</script>
+</body>
+</html>
