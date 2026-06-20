@@ -117,7 +117,7 @@ App navegable en local (`npm run dev`), con una o dos etapas mock y el sorteo fu
 - [x] Concepto de producto definido.
 - [x] Stack y roadmap acordados.
 - [x] Sistema de diseño cerrado (`tokens.css` + `design-system.html`).
-- [x] **Fase 0 completa.** App React + TS en Vite. Tipos de dominio (`Etapa`, `CosaPosible`), datos mock (Almatý + Taskent), pantalla principal con filtros de categoría, mecánica de sorteo con animación de ruleta, toggle claro/oscuro. Corre con `npm run dev`.
+- [x] **Fase 0 completa (ampliada).** App React + TS en Vite. Tipos de dominio, datos mock, sorteo animado, toggle claro/oscuro. Navegación por estado (`Vista` union type, sin router). CRUD completo en memoria vía `useReducer` + Context. Vistas: `ListaEtapas` y `DetalleEtapa`. Modales para crear/editar/borrar etapas y cosas posibles. Estructura: `domain/` · `data/` · `context/` · `views/` · `components/`. Corre con `npm run dev`.
 - [ ] **Fase 1 — siguiente.** Persistencia: Express + MongoDB Atlas, el front habla con API real.
 - [ ] Fases 2–8 pendientes.
 

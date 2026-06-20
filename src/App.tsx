@@ -1,47 +1,52 @@
 import { useState, useEffect } from 'react';
 import { Compass } from 'lucide-react';
+import { CompassProvider } from './context/CompassContext';
 import { ThemeToggle } from './components/ThemeToggle';
-import { EtapaCard } from './components/EtapaCard';
-import { etapasMock } from './data/mocks';
+import { ListaEtapas } from './views/ListaEtapas';
+import { DetalleEtapa } from './views/DetalleEtapa';
+
+type Vista =
+  | { tipo: 'lista' }
+  | { tipo: 'detalle'; etapaId: string };
 
 export default function App() {
   const [dark, setDark] = useState(false);
-  const [etapaIdx, setEtapaIdx] = useState(0);
+  const [vista, setVista] = useState<Vista>({ tipo: 'lista' });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   }, [dark]);
 
-  const etapa = etapasMock[etapaIdx];
-
   return (
-    <div className="app">
-      <header className="topbar">
-        <div className="brand">
-          <div className="brand-dot">
-            <Compass size={16} strokeWidth={2.5} />
-          </div>
-          <span className="brand-name">Compass</span>
-        </div>
+    <CompassProvider>
+      <div className="app">
+        <header className="topbar">
+          <button
+            className="brand brand-btn"
+            onClick={() => setVista({ tipo: 'lista' })}
+            aria-label="Ir a inicio"
+          >
+            <div className="brand-dot">
+              <Compass size={16} strokeWidth={2.5} />
+            </div>
+            <span className="brand-name">Compass</span>
+          </button>
 
-        <nav className="etapa-nav">
-          {etapasMock.map((e, i) => (
-            <button
-              key={e.id}
-              className={`etapa-nav-btn ${i === etapaIdx ? 'etapa-nav-btn--active' : ''}`}
-              onClick={() => setEtapaIdx(i)}
-            >
-              {e.ciudad}
-            </button>
-          ))}
-        </nav>
+          <ThemeToggle dark={dark} onToggle={() => setDark((d) => !d)} />
+        </header>
 
-        <ThemeToggle dark={dark} onToggle={() => setDark((d) => !d)} />
-      </header>
-
-      <main className="main">
-        <EtapaCard key={etapa.id} etapa={etapa} />
-      </main>
-    </div>
+        <main className="main">
+          {vista.tipo === 'lista' && (
+            <ListaEtapas onVerDetalle={(id) => setVista({ tipo: 'detalle', etapaId: id })} />
+          )}
+          {vista.tipo === 'detalle' && (
+            <DetalleEtapa
+              etapaId={vista.etapaId}
+              onVolver={() => setVista({ tipo: 'lista' })}
+            />
+          )}
+        </main>
+      </div>
+    </CompassProvider>
   );
 }
