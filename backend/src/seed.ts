@@ -1,8 +1,8 @@
 import { setServers } from 'node:dns/promises';
 setServers(['1.1.1.1', '8.8.8.8']);
 
-import { conectarDB } from './db';
-import { EtapaModel } from './etapa.model';
+import { conectarDB } from './infrastructure/mongodb/db';
+import { EtapaModel } from './infrastructure/mongodb/EtapaModel';
 
 const datosIniciales = [
   {

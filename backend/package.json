@@ -7,7 +7,7 @@
     "seed": "node --env-file=.env --require tsx/cjs src/seed.ts",
     "test": "vitest run",
     "build": "tsc",
-    "start": "node --env-file=.env dist/infrastructure/http/server.js"
+    "start": "node dist/infrastructure/http/server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

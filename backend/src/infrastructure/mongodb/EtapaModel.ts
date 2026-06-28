@@ -21,17 +21,19 @@ const etapaSchema = new mongoose.Schema<Etapa>({
 
 etapaSchema.set('toJSON', {
   transform(_doc, ret) {
-    ret.id = (ret._id as { toString(): string }).toString();
-    delete ret._id;
-    delete ret.__v;
-    if (Array.isArray(ret.cosasPosibles)) {
-      ret.cosasPosibles = (ret.cosasPosibles as Record<string, unknown>[]).map((c) => {
-        c.id = (c._id as { toString(): string }).toString();
-        delete c._id;
+    type Mutable = { [key: string]: unknown; _id?: unknown; __v?: unknown };
+    const r = ret as unknown as Mutable;
+    r['id'] = (r['_id'] as { toString(): string }).toString();
+    delete r['_id'];
+    delete r['__v'];
+    if (Array.isArray(r['cosasPosibles'])) {
+      r['cosasPosibles'] = (r['cosasPosibles'] as Mutable[]).map((c) => {
+        c['id'] = (c['_id'] as { toString(): string }).toString();
+        delete c['_id'];
         return c;
       });
     }
-    return ret;
+    return r;
   },
 });
 

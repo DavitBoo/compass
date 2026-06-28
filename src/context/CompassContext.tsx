@@ -16,8 +16,10 @@ interface CtxValue {
 
 const CompassContext = createContext<CtxValue | null>(null);
 
+const BASE_URL = import.meta.env.VITE_API_URL ?? '';
+
 async function apiFetch<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, options);
+  const res = await fetch(BASE_URL + url, options);
   if (!res.ok) throw new Error(`Error ${res.status} en ${url}`);
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
