@@ -18,15 +18,15 @@ interface Props {
 }
 
 export function ListaEtapas({ onVerDetalle }: Props) {
-  const { state, dispatch } = useCompass();
+  const { etapas, cargando, crearEtapa, editarEtapa, borrarEtapa } = useCompass();
   const [modal, setModal] = useState<ModalActivo>(null);
 
   const proximoNumero =
-    state.etapas.length === 0
+    etapas.length === 0
       ? 1
-      : Math.max(...state.etapas.map((e) => e.numero)) + 1;
+      : Math.max(...etapas.map((e) => e.numero)) + 1;
 
-  const etapasOrdenadas = [...state.etapas].sort((a, b) => a.numero - b.numero);
+  const etapasOrdenadas = [...etapas].sort((a, b) => a.numero - b.numero);
 
   return (
     <div className="lista-etapas">
@@ -44,7 +44,9 @@ export function ListaEtapas({ onVerDetalle }: Props) {
         </button>
       </div>
 
-      {etapasOrdenadas.length === 0 ? (
+      {cargando ? (
+        <p className="lista-vacia">Cargando etapas…</p>
+      ) : etapasOrdenadas.length === 0 ? (
         <p className="lista-vacia">Todavía no hay etapas. Crea la primera.</p>
       ) : (
         <div className="etapas-grid">
@@ -64,8 +66,8 @@ export function ListaEtapas({ onVerDetalle }: Props) {
         <Modal titulo="Nueva etapa" onCerrar={() => setModal(null)}>
           <EtapaForm
             numeroPorDefecto={proximoNumero}
-            onGuardar={(data) => {
-              dispatch({ tipo: 'CREAR_ETAPA', payload: data });
+            onGuardar={async (data) => {
+              await crearEtapa(data);
               setModal(null);
             }}
             onCancelar={() => setModal(null)}
@@ -77,8 +79,8 @@ export function ListaEtapas({ onVerDetalle }: Props) {
         <Modal titulo={`Editar ${modal.etapa.ciudad}`} onCerrar={() => setModal(null)}>
           <EtapaForm
             inicial={{ ciudad: modal.etapa.ciudad, pais: modal.etapa.pais, numero: modal.etapa.numero }}
-            onGuardar={(data) => {
-              dispatch({ tipo: 'EDITAR_ETAPA', payload: { ...data, id: modal.etapa.id } });
+            onGuardar={async (data) => {
+              await editarEtapa(modal.etapa.id, data);
               setModal(null);
             }}
             onCancelar={() => setModal(null)}
@@ -89,8 +91,8 @@ export function ListaEtapas({ onVerDetalle }: Props) {
       {modal?.tipo === 'borrar' && (
         <ConfirmDialog
           mensaje={`¿Borrar la etapa "${modal.etapa.ciudad}"? Se borrarán también todas sus cosas posibles.`}
-          onConfirmar={() => {
-            dispatch({ tipo: 'BORRAR_ETAPA', etapaId: modal.etapa.id });
+          onConfirmar={async () => {
+            await borrarEtapa(modal.etapa.id);
             setModal(null);
           }}
           onCancelar={() => setModal(null)}

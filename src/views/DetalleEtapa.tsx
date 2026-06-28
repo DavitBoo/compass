@@ -24,8 +24,8 @@ interface Props {
 }
 
 export function DetalleEtapa({ etapaId, onVolver }: Props) {
-  const { state, dispatch } = useCompass();
-  const etapa = state.etapas.find((e) => e.id === etapaId);
+  const { etapas, crearCosa, editarCosa, borrarCosa, editarEtapa } = useCompass();
+  const etapa = etapas.find((e) => e.id === etapaId);
 
   const [categoriaActiva, setCategoriaActiva] = useState<CategoriaCosa | null>(null);
   const [sorteando, setSorteando] = useState(false);
@@ -146,8 +146,8 @@ export function DetalleEtapa({ etapaId, onVolver }: Props) {
       {modalCosa?.tipo === 'crear' && (
         <Modal titulo="Nueva cosa posible" onCerrar={() => setModalCosa(null)}>
           <CosaPosibleForm
-            onGuardar={(data) => {
-              dispatch({ tipo: 'CREAR_COSA', etapaId: etapa.id, payload: data });
+            onGuardar={async (data) => {
+              await crearCosa(etapa.id, data);
               setModalCosa(null);
             }}
             onCancelar={() => setModalCosa(null)}
@@ -159,8 +159,8 @@ export function DetalleEtapa({ etapaId, onVolver }: Props) {
         <Modal titulo="Editar cosa posible" onCerrar={() => setModalCosa(null)}>
           <CosaPosibleForm
             inicial={modalCosa.cosa}
-            onGuardar={(data) => {
-              dispatch({ tipo: 'EDITAR_COSA', etapaId: etapa.id, payload: { ...data, id: modalCosa.cosa.id } });
+            onGuardar={async (data) => {
+              await editarCosa(etapa.id, { ...data, id: modalCosa.cosa.id });
               setModalCosa(null);
             }}
             onCancelar={() => setModalCosa(null)}
@@ -171,8 +171,8 @@ export function DetalleEtapa({ etapaId, onVolver }: Props) {
       {modalCosa?.tipo === 'borrar' && (
         <ConfirmDialog
           mensaje={`¿Borrar "${modalCosa.cosa.nombre}"?`}
-          onConfirmar={() => {
-            dispatch({ tipo: 'BORRAR_COSA', etapaId: etapa.id, cosaId: modalCosa.cosa.id });
+          onConfirmar={async () => {
+            await borrarCosa(etapa.id, modalCosa.cosa.id);
             setDestacada(null);
             setModalCosa(null);
           }}
@@ -184,8 +184,8 @@ export function DetalleEtapa({ etapaId, onVolver }: Props) {
         <Modal titulo={`Editar ${etapa.ciudad}`} onCerrar={() => setEditandoEtapa(false)}>
           <EtapaForm
             inicial={{ ciudad: etapa.ciudad, pais: etapa.pais, numero: etapa.numero }}
-            onGuardar={(data) => {
-              dispatch({ tipo: 'EDITAR_ETAPA', payload: { ...data, id: etapa.id } });
+            onGuardar={async (data) => {
+              await editarEtapa(etapa.id, data);
               setEditandoEtapa(false);
             }}
             onCancelar={() => setEditandoEtapa(false)}
