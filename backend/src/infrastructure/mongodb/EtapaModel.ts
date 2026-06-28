@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import type { Etapa, CosaPosible } from './types';
+import type { Etapa, CosaPosible } from '../../domain/types';
 
 const cosaPosibleSchema = new mongoose.Schema<CosaPosible>({
   nombre:      { type: String, required: true },
@@ -19,8 +19,6 @@ const etapaSchema = new mongoose.Schema<Etapa>({
   cosasPosibles: { type: [cosaPosibleSchema], default: [] },
 });
 
-// Convierte _id (ObjectId) → id (string) para que el frontend reciba
-// la misma forma { id, ciudad, ... } que tenía con los mocks.
 etapaSchema.set('toJSON', {
   transform(_doc, ret) {
     ret.id = (ret._id as { toString(): string }).toString();

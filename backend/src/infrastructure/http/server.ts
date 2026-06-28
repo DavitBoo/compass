@@ -3,8 +3,13 @@ setServers(['1.1.1.1', '8.8.8.8']); // mongodb issue on node v24. SRV query rela
 
 import express from 'express';
 import cors from 'cors';
-import { conectarDB } from './db';
-import { etapaRouter } from './etapa.routes';
+import { conectarDB } from '../mongodb/db';
+import { EtapaMongoRepository } from '../mongodb/EtapaMongoRepository';
+import { EtapaService } from '../../application/EtapaService';
+import { buildEtapaRouter } from './etapa.routes';
+
+const repo    = new EtapaMongoRepository();
+const service = new EtapaService(repo);
 
 const app = express();
 app.use(cors());
@@ -14,7 +19,7 @@ app.get('/api/ping', (_req, res) => {
   res.json({ ok: true });
 });
 
-app.use('/api', etapaRouter);
+app.use('/api', buildEtapaRouter(service));
 
 const PORT = process.env.PORT ?? 3001;
 
