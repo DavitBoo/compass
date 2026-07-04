@@ -514,6 +514,80 @@ p, h1, h2, h3 { margin: 0; }
   background: var(--c-success-soft);
 }
 
+.btn-evaluar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--t-xs);
+  font-weight: var(--w-semibold);
+  font-family: var(--f-ui);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--c-border);
+  background: transparent;
+  color: var(--c-ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: flex-start;
+  transition: all var(--dur-base) var(--ease);
+}
+.btn-evaluar:hover:not(:disabled) {
+  border-color: var(--c-violet);
+  color: var(--c-violet);
+  background: var(--c-violet-soft);
+}
+.btn-evaluar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gluten-resultado {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: var(--t-sm);
+}
+.gluten-resultado.nivel-seguro {
+  background: var(--c-success-soft);
+  color: var(--c-ink);
+}
+.gluten-resultado.nivel-dudoso {
+  background: var(--c-warning-soft);
+  color: var(--c-ink);
+}
+.gluten-resultado.nivel-peligroso {
+  background: var(--c-danger-soft);
+  color: var(--c-ink);
+}
+
+.gluten-nivel-badge {
+  font-size: var(--t-xs);
+  font-weight: var(--w-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.nivel-seguro    .gluten-nivel-badge { color: var(--c-success); }
+.nivel-dudoso    .gluten-nivel-badge { color: var(--c-warning); }
+.nivel-peligroso .gluten-nivel-badge { color: var(--c-danger); }
+
+.gluten-explicacion {
+  line-height: var(--leading-snug);
+  color: var(--c-ink-2);
+}
+
+.gluten-error {
+  font-size: var(--t-xs);
+  color: var(--c-danger);
+  margin-top: var(--sp-1);
+}
+
 /* ===================================================================
    MODAL
    =================================================================== */

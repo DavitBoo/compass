@@ -7,9 +7,12 @@ import { conectarDB } from '../mongodb/db';
 import { EtapaMongoRepository } from '../mongodb/EtapaMongoRepository';
 import { EtapaService } from '../../application/EtapaService';
 import { buildEtapaRouter } from './etapa.routes';
+import { createGlutenRouter } from './gluten.routes';
+import { GroqGlutenEvaluador } from '../ai/GroqGlutenEvaluador';
 
 const repo    = new EtapaMongoRepository();
 const service = new EtapaService(repo);
+const glutenEvaluador = new GroqGlutenEvaluador(process.env.GROQ_API_KEY ?? '');
 
 const app = express();
 app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
@@ -20,6 +23,7 @@ app.get('/api/ping', (_req, res) => {
 });
 
 app.use('/api', buildEtapaRouter(service));
+app.use('/api', createGlutenRouter(glutenEvaluador));
 
 const PORT = process.env.PORT ?? 3001;
 
