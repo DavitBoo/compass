@@ -4,6 +4,29 @@
    Modo claro por defecto; modo oscuro vía [data-theme="dark"]
    =================================================================== */
 
+/* ---- propiedades animables ----
+   @property permite que un custom property tenga transición suave.
+   Sin esto, un cambio de --grad-1/--grad-2/--grad-angle saltaría
+   de golpe en vez de interpolar como color/ángulo real.
+   Los initial-value son literales (la spec no admite var() aquí);
+   el valor real siempre se fija por regla con var(--c-violet) etc.,
+   así que sí respeta modo oscuro. */
+@property --grad-1 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #5B21E8;
+}
+@property --grad-2 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #4A18C4;
+}
+@property --grad-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+
 :root {
   /* ---- COLOR · marca ---- */
   --c-violet:        #5B21E8;   /* principal · estructura, confianza */

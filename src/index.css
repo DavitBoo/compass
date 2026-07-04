@@ -385,6 +385,30 @@ p, h1, h2, h3 { margin: 0; }
   width: 100%;
   padding: var(--sp-5) var(--sp-6);
   font-size: var(--t-h3);
+  /* gradiente violeta→coral animable; en reposo es casi sólido */
+  --grad-1: var(--c-violet);
+  --grad-2: var(--c-violet-strong);
+  --grad-angle: 135deg;
+  background: linear-gradient(var(--grad-angle), var(--grad-1), var(--grad-2));
+  /* squircle nativo (Chrome/Edge recientes); donde no existe,
+     el navegador ignora la propiedad y queda el border-radius normal */
+  corner-shape: squircle;
+  transition:
+    --grad-1 var(--dur-base) var(--ease),
+    --grad-2 var(--dur-base) var(--ease),
+    --grad-angle var(--dur-base) var(--ease),
+    box-shadow var(--dur-base) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.btn-sortear:hover {
+  --grad-1: var(--c-violet);
+  --grad-2: var(--c-coral);
+  --grad-angle: 115deg;
+  /* .btn-primary:hover fija "background" a un color plano; lo
+     reafirmamos aquí (mismo peso de selector, pero declarado
+     después) para que gane el gradiente en vez de tapar el efecto */
+  background: linear-gradient(var(--grad-angle), var(--grad-1), var(--grad-2));
+  box-shadow: var(--shadow-md);
 }
 
 /* ===================================================================
