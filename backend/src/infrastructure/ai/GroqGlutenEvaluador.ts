@@ -34,8 +34,6 @@ export class GroqGlutenEvaluador implements IGlutenEvaluador {
       response_format: { type: 'json_object' },
     });
 
-    console.log(completion.choices[0].message)
-
     const text = completion.choices[0].message.content ?? ''; // content gets the json
     const parsed = JSON.parse(text) as ResultadoGluten;
     return parsed;
