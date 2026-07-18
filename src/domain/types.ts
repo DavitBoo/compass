@@ -23,3 +23,14 @@ export interface Etapa {
   pais: string;
   cosasPosibles: CosaPosible[];
 }
+
+export interface Nota {
+  id: string;
+  etapaId: string;
+  texto: string;
+  creadaEn: string;
+}
+
+export interface NotaConScore extends Nota {
+  score: number;
+}

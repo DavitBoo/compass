@@ -8,6 +8,7 @@ import { Modal } from '../components/Modal';
 import { CosaPosibleForm } from '../components/CosaPosibleForm';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EtapaForm } from '../components/EtapaForm';
+import { NotasSection } from '../components/NotasSection';
 import { filtrarPorCategoria } from '../domain/sorteo';
 import type { CosaPosible, CategoriaCosa } from '../domain/types';
 import { CategoriaCosa as Cat } from '../domain/types';
@@ -141,6 +142,8 @@ export function DetalleEtapa({ etapaId, onVolver }: Props) {
             Sortear{categoriaActiva ? ` en ${categoriaActiva}` : ' algo de hoy'}
           </button>
         </div>
+
+        <NotasSection etapaId={etapa.id} />
       </div>
 
       {modalCosa?.tipo === 'crear' && (

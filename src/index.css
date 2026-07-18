@@ -206,6 +206,13 @@ p, h1, h2, h3 { margin: 0; }
 }
 .theme-toggle:active { transform: scale(var(--press-scale)); }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
 /* ===================================================================
    LISTA DE ETAPAS
    =================================================================== */
@@ -610,6 +617,105 @@ p, h1, h2, h3 { margin: 0; }
   font-size: var(--t-xs);
   color: var(--c-danger);
   margin-top: var(--sp-1);
+}
+
+/* ===================================================================
+   NOTAS Y BÚSQUEDA SEMÁNTICA
+   =================================================================== */
+
+.notas-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--c-border);
+}
+
+.notas-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--t-sm);
+  font-weight: var(--w-semibold);
+  color: var(--c-ink-2);
+}
+
+.notas-form {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.notas-textarea {
+  resize: none;
+}
+
+.notas-guardar {
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.notas-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  list-style: none;
+}
+
+.nota-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+}
+
+.nota-texto {
+  font-size: var(--t-sm);
+  color: var(--c-ink);
+  line-height: var(--leading-snug);
+}
+
+.nota-fecha {
+  font-size: var(--t-xs);
+  color: var(--c-ink-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nota-item--resultado {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-2);
+}
+
+.nota-resultado-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.nota-etapa-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: var(--t-xs);
+  font-weight: var(--w-semibold);
+  color: var(--c-violet);
+}
+.nota-etapa-link:hover { text-decoration: underline; }
+
+.nota-score {
+  font-size: var(--t-xs);
+  color: var(--c-ink-3);
+  flex-shrink: 0;
+}
+
+.busqueda-notas .notas-form {
+  margin-bottom: var(--sp-2);
 }
 
 /* ===================================================================
