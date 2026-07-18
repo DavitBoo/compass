@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { NotebookPen } from 'lucide-react';
 import type { Nota } from '../domain/types';
-
-const BASE_URL = import.meta.env.VITE_API_URL ?? '';
+import { BASE_URL } from '../api';
 
 interface Props {
   etapaId: string;

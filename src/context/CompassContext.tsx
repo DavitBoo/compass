@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import type { Etapa, CosaPosible } from '../domain/types';
+import { BASE_URL } from '../api';
 
 interface CtxValue {
   etapas: Etapa[];
@@ -15,8 +16,6 @@ interface CtxValue {
 }
 
 const CompassContext = createContext<CtxValue | null>(null);
-
-const BASE_URL = import.meta.env.VITE_API_URL ?? '';
 
 async function apiFetch<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(BASE_URL + url, options);

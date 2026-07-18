@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Utensils, MapPin, User, Camera, Zap, ShieldCheck } from 'lucide-react';
 import type { CosaPosible } from '../domain/types';
 import { CategoriaCosa } from '../domain/types';
-
-const BASE_URL = import.meta.env.VITE_API_URL ?? '';
+import { BASE_URL } from '../api';
 
 const ICONOS: Record<CategoriaCosa, React.ReactNode> = {
   [CategoriaCosa.Comida]: <Utensils size={15} />,

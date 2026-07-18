@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, Search } from 'lucide-react';
 import { useCompass } from '../context/CompassContext';
 import type { NotaConScore } from '../domain/types';
-
-const BASE_URL = import.meta.env.VITE_API_URL ?? '';
+import { BASE_URL } from '../api';
 
 interface Props {
   onVolver: () => void;
